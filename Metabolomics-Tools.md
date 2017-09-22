@@ -87,6 +87,7 @@ If the function has trouble reading in certain sample ID's it will print the ID'
       plot_meta_hm(meta,organize_by="cluster",samp_text_size = 5)
       plot_meta_hm(meta,organize_by="method")
       
+![](https://github.com/elittmann/erictools/blob/master/big_clustered_hm.png)
       
       #filter for SCFA, make heatmap by cluster:
       meta %>%
@@ -94,7 +95,7 @@ If the function has trouble reading in certain sample ID's it will print the ID'
         plot_meta_hm(organize_by="cluster",samp_text_size=10,row_mean_centered=T) +
         ggtitle("Short Chain Fatty Acid")
       
-      
+![](https://github.com/elittmann/erictools/blob/master/SCFA_hm.png)
       
 
 
