@@ -13,11 +13,13 @@
           library(erictools)
           library(yingtools2)
           
-          #set to uparse output directory for 16S run, will be located in folder just outside of where your pools are
+          #set to uparse output directory for 16S run
+          #will be located in folder just outside of where your pools are...
           phy <- read_uparse("/Volumes/cmiclab/Sequencing.Data/Simone/18SEP2017_Analysis/uparse/")
           
           ###SAMPLE DATA CLEAN UP--------------------------
-          #pull out sample names, extract metadata using regular expresssions. also a good time to left join with metadata, but remember samples must match oligos names EXACTLY
+          #pull out sample names, extract metadata using regular expresssions. 
+          #also a good time to left join with metadata, but remember samples must match oligos names EXACTLY!
           #can skip if you don't want to filter/sort by metadata for now
           samp <- get.samp(phy) %>%
             mutate(exp=str_extract(pattern="SB[0-9]+|Amp",sample),
