@@ -8,14 +8,14 @@
       #replace na values with minimum per compound divided by 10
       meta <- read_metabolomics(directory="K:/Eric.Littmann/metabolomics/", min_over10=TRUE)
 
-If the function has trouble reading in certain sample ID's it will print the ID's it can't coerce into regular BMT format, but will process the metabolomics tables. These names can be modified upstream or downstream as needed to join with other datasets
+If the function has trouble reading in certain sample ID's it will print the ID's it can't coerce into regular BMT format, but will process the metabolomics tables. These names can be modified upstream or downstream as needed to join with other datasets. In the event that you are using non-BMT samples, you can ignore this warning message
 
 
 
 ### making basic ggplot object heatmap that can be used in conjunction with other gg objects
-`plot_meta_hm()` is a plotting function that uses long form tables of metabolite data (like the dataframe generated with `read_metabolomics()`
+`plot_meta_hm()` is a plotting function that uses long form tables of metabolite data like the dataframe generated with `read_metabolomics()`
 
-      #can be used in conjunction with 16S tax plot object (called 'tax') and yingtools2::gg.stack()
+      #can be used in conjunction with any ggplot object, for example a 16S tax plot object (called 'tax') and yingtools2::gg.stack()
       meta_plot <- plot_meta_hm(meta,row_mean_centered=T,organize_by="cluster")
       gg.stack(tax,meta.plot,heights=c(1,5))
 
@@ -60,13 +60,13 @@ If the function has trouble reading in certain sample ID's it will print the ID'
                Sample_ID=gsub("^X","",Sample_ID),
                Sample_ID=if_else(grepl(pattern="1044",Sample_ID),Sample_ID,paste0("1044",sample)))
       
-      #combine intermediate dfs now that all cleaned up
+      #combine intermediate dfs after cleaning
       meta <- rbind(clean,fix)
       
       #check that there are no weird sample IDs still in there:
       unique(meta$Sample_ID)
       
-      #remove intermediates dfs
+      #remove intermediate dfs
       rm(clean,fix)
       
       
